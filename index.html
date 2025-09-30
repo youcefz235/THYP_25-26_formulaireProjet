@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Résultat du projet</title>
+</head>
+<body>
+  <h1>Détails du projet soumis</h1>
+  <div id="resultat"></div>
+
+  <p><a href="formulaire.html">🔗 Remplir un nouveau formulaire</a></p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("titre")) {
+      document.getElementById("resultat").innerHTML = `
+        <p><strong>Titre :</strong> ${params.get("titre")}</p>
+        <p><strong>Auteur(s) :</strong> ${params.get("auteur")}</p>
+        <p><strong>Description :</strong> ${params.get("description")}</p>
+        <p><strong>Technologies :</strong> ${params.get("technologies")}</p>
+        <p><strong>Date prévue :</strong> ${params.get("date")}</p>
+      `;
+    } else {
+      document.getElementById("resultat").innerHTML = "<p>Aucune donnée reçue.</p>";
+    }
+  </script>
+</body>
+</html>
