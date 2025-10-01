@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulaire – Projet de Technologie Hypermédias</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;margin:0;background:#0f172a;color:#e5e7eb}
+    main{max-width:860px;margin:auto;padding:28px}
+    h1{font-size:clamp(1.4rem,2.4vw,2rem);margin:0 0 8px}
+    p.lead{opacity:.8;margin:.2rem 0 1.2rem}
+    form{background:#111827;border:1px solid #334155;border-radius:14px;padding:22px}
+    fieldset{border:0;margin:0 0 16px;padding:0}
+    label{display:block;font-weight:600;margin:.2rem 0 .35rem}
+    input,select,textarea{width:100%;padding:.65rem .75rem;border:1px solid #334155;border-radius:10px;background:#0b1220;color:#e5e7eb}
+    textarea{min-height:120px;resize:vertical}
+    .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .hint{font-size:.9rem;opacity:.75}
+    .choices{display:flex;flex-wrap:wrap;gap:10px}
+    .choices label{font-weight:500;display:inline-flex;align-items:center;gap:8px;background:#0b1220;border:1px solid #334155;padding:.45rem .6rem;border-radius:999px}
+    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+    button{cursor:pointer;border:1px solid #475569;background:#1f2937;color:#e5e7eb;padding:.7rem 1rem;border-radius:10px}
+    a.btn{display:inline-block;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Décrire un projet – Technologie Hypermédias</h1>
+    <p class="lead">Remplis le formulaire puis valide pour voir le récapitulatif.</p>
+
+    <form action="index.html" method="get">
+      <fieldset class="row">
+        <div>
+          <label for="titre">Titre du projet *</label>
+          <input id="titre" name="titre" required maxlength="120" placeholder="Ex. Portail de cours THYP" />
+        </div>
+        <div>
+          <label for="auteur">Nom &amp; Prénom *</label>
+          <input id="auteur" name="auteur" required placeholder="Ex. Youcef Z." />
+        </div>
+      </fieldset>
+
+      <fieldset class="row">
+        <div>
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required placeholder="prenom.nom@exemple.fr" />
+        </div>
+        <div>
+          <label for="date">Date de rendu</label>
+          <input id="date" name="date" type="date" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <label for="categorie">Type de projet</label>
+        <select id="categorie" name="categorie">
+          <option value="site">Site web</option>
+          <option value="webapp">Application web</option>
+          <option value="data">Data viz</option>
+          <option value="uiux">Prototype UI/UX</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <label>Technologies prévues</label>
+        <div class="choices">
+          <label><input type="checkbox" name="tech" value="HTML">HTML</label>
+          <label><input type="checkbox" name="tech" value="CSS">CSS</label>
+          <label><input type="checkbox" name="tech" value="JavaScript">JavaScript</label>
+          <label><input type="checkbox" name="tech" value="API">API</label>
+          <label><input type="checkbox" name="tech" value="Markdown">Markdown</label>
+        </div>
+        <p class="hint">Tu peux cocher plusieurs options.</p>
+      </fieldset>
+
+      <fieldset>
+        <label for="resume">Résumé du projet *</label>
+        <textarea id="resume" name="resume" required placeholder="Objectif, utilisateurs, fonctionnalités…"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <label for="repo">Lien du repository (GitHub, etc.)</label>
+        <input id="repo" name="repo" type="url" placeholder="https://github.com/toncompte/tonprojet" />
+      </fieldset>
+
+      <div class="actions">
+        <a class="btn" href="index.html">Voir la page résultat (sans données)</a>
+        <button type="reset">Réinitialiser</button>
+        <button type="submit">Valider →</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

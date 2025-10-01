@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Récapitulatif – Projet Hypermédias</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;margin:0;background:#0f172a;color:#e5e7eb}
+    main{max-width:900px;margin:auto;padding:28px}
+    header{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 16px}
+    a.btn{display:inline-block;text-decoration:none;border:1px solid #475569;background:#1f2937;color:#e5e7eb;padding:.6rem .9rem;border-radius:10px}
+    .card{background:#111827;border:1px solid #334155;border-radius:14px;padding:20px}
+    dl{display:grid;grid-template-columns:220px 1fr;gap:10px 16px;margin:0}
+    dt{font-weight:700;opacity:.85}
+    dd{margin:0}
+    .empty{opacity:.7}
+    footer{margin-top:18px;opacity:.8}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 style="margin:0">Récapitulatif du projet</h1>
+      <a class="btn" href="formulaire.html">← Remplir le formulaire</a>
+    </header>
+
+    <section class="card" id="result">
+      <dl>
+        <dt>Titre</dt><dd id="v-titre" class="empty">-</dd>
+        <dt>Auteur</dt><dd id="v-auteur" class="empty">-</dd>
+        <dt>Email</dt><dd id="v-email" class="empty">-</dd>
+        <dt>Date de rendu</dt><dd id="v-date" class="empty">-</dd>
+        <dt>Type</dt><dd id="v-categorie" class="empty">-</dd>
+        <dt>Technologies</dt><dd id="v-tech" class="empty">-</dd>
+        <dt>Résumé</dt><dd id="v-resume" class="empty">-</dd>
+        <dt>Repository</dt><dd id="v-repo" class="empty">-</dd>
+      </dl>
+    </section>
+
+    <footer>
+      <p>Astuce : si rien ne s’affiche, va sur <a href="formulaire.html">le formulaire</a> pour soumettre des données.</p>
+    </footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const getMulti = (key) => {
+      const vals = params.getAll(key);
+      return vals.length ? vals.join(", ") : "";
+    };
+
+    const mapping = {
+      titre: "v-titre",
+      auteur: "v-auteur",
+      email: "v-email",
+      date: "v-date",
+      categorie: "v-categorie",
+      resume: "v-resume",
+      repo: "v-repo"
+    };
+
+    function setValue(id, value) {
+      const el = document.getElementById(id);
+      if (!value) { el.textContent = "-"; el.classList.add("empty"); return; }
+      el.classList.remove("empty");
+      if (id === "v-repo" && /^https?:\/\//i.test(value)) {
+        const a = document.createElement("a");
+        a.href = value; a.textContent = value; a.target = "_blank"; a.rel = "noopener";
+        el.replaceChildren(a);
+      } else {
+        el.textContent = value;
+      }
+    }
+
+    Object.entries(mapping).forEach(([k, id]) => setValue(id, params.get(k)));
+    setValue("v-tech", getMulti("tech"));
+  </script>
+</body>
+</html>
